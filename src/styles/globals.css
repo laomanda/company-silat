@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-silat-cream: #fcfbf8;
+  --color-silat-brown: #3a2c20;
+  --color-silat-charcoal: #262626;
+  --color-silat-gold: #c5a059;
+  --color-silat-copper: #b87333;
+  --color-silat-gold-muted: #dcd0b1;
+  --color-silat-bg: #f5f3ed;
+
+  /* Typographic System */
+  --font-heading: "Instrument Serif", Georgia, serif;
+  --font-body: "Switzer", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-silat-bg text-silat-charcoal font-body antialiased overflow-x-hidden;
+    
+    /* Custom Scrollbar for Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-silat-gold) var(--color-silat-cream);
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-heading {
+    @apply font-heading text-silat-brown font-normal;
+  }
+
+  /* Custom Scrollbar for Webkit (Chrome, Safari, Edge) */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-silat-cream);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-silat-gold);
+    border-radius: 10px;
+    border: 2px solid var(--color-silat-cream); /* give it a spaced look */
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-silat-copper);
+  }
+}
